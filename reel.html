@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Reels</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/global.css" />
+</head>
+<body>
+    <div class="main_box">
+        <input type="checkbox" id="check">
+        <div class="btn_one">
+            <label for="check">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+        </div>
+
+        <div class="sidebar_menu">
+            <div class="logo">
+                <a href="#">FoodieHub</a>
+            </div>
+            <div class="btn_two">
+                <label for="check">
+                    <i class="fa-solid fa-xmark"></i>
+                </label>
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><i class="fa-solid fa-home"></i><a href="#">Home</a></li>
+                    <li><i class="fa-solid fa-utensils"></i><a href="#">Menu</a></li>
+                    <li><i class="fa-solid fa-store"></i><a href="#">Restaurants</a></li>
+                    <li><i class="fa-solid fa-calendar-days"></i><a href="#">Offers</a></li>
+                    <li><i class="fa-solid fa-phone"></i><a href="#">Contact</a></li>
+                    <li><i class="fa-regular fa-comments"></i><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="social_media">
+                <ul>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="reels-container">
+        <div class="reel">
+            <video class="reel-video" playsinline muted>
+                <source src="./Assests/Al Arabi.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="reel-overlay">
+                <h3>Al Arabi</h3>
+                <a href="order-page.html" class="order-btn">Order Now</a>
+            </div>
+        </div>
+        <div class="reel">
+            <video class="reel-video" playsinline muted>
+                <source src="./Assests/Noodles.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="reel-overlay">
+                <h3>Noodles</h3>
+                <a href="order-page.html" class="order-btn">Order Now</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

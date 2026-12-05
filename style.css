@@ -1,0 +1,447 @@
+/* ===========================================
+   YUMMY EXPRESS - GLOBAL THEME
+   =========================================== */
+
+:root {
+  --primary: #ff4d4d;
+  --secondary: #ffa64d;
+  --dark: #222;
+  --light: #f9f9f9;
+  --accent: #fff3e6;
+  --text: #444;
+  --radius: 12px;
+  --shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--light);
+  color: var(--text);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* ===========================================
+   NAVBAR & HEADER
+   =========================================== */
+
+.navbar {
+  background: #fff;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* BRAND LOGO */
+.brand-logo {
+  font-family: "Nosifer", cursive;
+  font-size: 1.6rem;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background-color: var(--primary);
+  transition: var(--transition);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+}
+
+/* ===========================================
+   HAMBURGER MENU (PURE CSS)
+   =========================================== */
+
+.nav-toggle {
+  display: none;
+  cursor: pointer;
+  width: 28px;
+  height: 22px;
+  position: relative;
+}
+
+.nav-toggle span,
+.nav-toggle::before,
+.nav-toggle::after {
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: var(--transition);
+}
+
+.nav-toggle::before {
+  content: "";
+  top: -8px;
+}
+
+.nav-toggle::after {
+  content: "";
+  top: 8px;
+}
+
+/* Checkbox hack for toggle */
+#menu-toggle {
+  display: none;
+}
+
+#menu-toggle:checked + .nav-toggle span {
+  background: transparent;
+}
+
+#menu-toggle:checked + .nav-toggle::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+#menu-toggle:checked + .nav-toggle::after {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+#menu-toggle:checked ~ .nav-links {
+  display: flex;
+}
+
+/* ===========================================
+   HEADER BRAND SECTION
+   =========================================== */
+
+.logo-container {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+}
+
+.brand-name h1 {
+  font-size: 2rem;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+.yummy-color {
+  color: var(--primary);
+}
+
+.express-color {
+  color: var(--secondary);
+}
+
+.brand-name p {
+  font-size: 1rem;
+  color: #666;
+}
+
+/* ===========================================
+   RESTAURANT PAGE STRUCTURE
+   =========================================== */
+
+.restaurant-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.restaurant-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.restaurant-header h1 {
+  font-size: 2rem;
+  color: var(--dark);
+}
+
+.restaurant-header p {
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+/* ===========================================
+   FILTER SECTION
+   =========================================== */
+
+.filter-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.filter-btn {
+  background: var(--accent);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ===========================================
+   DISH GRID & MENU CARDS
+   =========================================== */
+
+.dish-list {
+  margin-top: 2rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--dark);
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.dish-item {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.dish-item:hover {
+  transform: translateY(-6px);
+}
+
+.dish-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.dish-info {
+  padding: 1rem;
+  flex-grow: 1;
+}
+
+.dish-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0.5rem;
+}
+
+.dish-desc {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.dish-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dish-price {
+  font-weight: bold;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background: var(--secondary);
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+
+.site-footer {
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 1.5rem 0;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-content p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.social-links {
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social-icon {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.social-icon:hover {
+  color: var(--secondary);
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 1.2rem;
+    background: #fff;
+    box-shadow: var(--shadow);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    z-index: 999;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .brand-name h1 {
+    font-size: 1.6rem;
+  }
+
+  .restaurant-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .dishes-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .brand-name h1 {
+    font-size: 1.4rem;
+  }
+
+  .logo {
+    width: 80px;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .dish-img {
+    height: 160px;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+/* ===========================================
+   UTILITY CLASSES
+   =========================================== */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}

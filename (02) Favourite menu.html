@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy Express</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Nosifer&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light gray background */
+        }
+        /* Custom button styling for a more attractive look */
+        .btn-primary {
+            background-image: linear-gradient(to right, #fbbf24, #f97316); /* Orange-Yellow gradient */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .font-nosifer {
+            font-family: 'Nosifer', cursive;
+        }
+    </style>
+    <link rel="stylesheet" href="CSS/global.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Header Section (Unified) -->
+    <header class="header-global">
+        <div class="container">
+            <div class="logo-container">
+                <img src="LOGO.png" alt="Yummy Express Logo" class="logo" />
+            </div>
+            <h1>
+                <span>Yummy</span> Express
+            </h1>
+            <p>Your favorite meals, delivered fresh!</p>
+            
+            <div class="search-container-global">
+                <div class="search-box-global">
+                    <input type="text" placeholder="Search restaurants, food menus, etc." aria-label="Search" />
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-gradient-to-r from-orange-400 to-red-500 text-white py-20 md:py-32 overflow-hidden rounded-b-xl shadow-lg">
+        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1920x1080/FFFFFF/000000');"></div>
+        <div class="container mx-auto text-center relative z-10 px-4">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6 animate-pulse">
+                Savor Every Byte, Delivered Right!
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto">
+                Explore a world of flavors from your favorite local restaurants, brought right to your door.
+            </p>
+            <button class="btn-primary text-white font-semibold py-4 px-8 rounded-full text-lg shadow-xl hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-orange-300">
+                Order Now!
+            </button>
+        </div>
+    </section>
+
+    <section id="menu" class="container mx-auto py-16 px-4">
+        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Our Delicious Menu</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover:scale-105 transition duration-300 ease-in-out">
+                <img src="https://placehold.co/600x400/FFCC80/333333?text=Gourmet+Burger" alt="Gourmet Burger" class="w-full h-40 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">The Ultimate Burger</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Juicy patty, melted cheddar, crispy bacon, fresh lettuce, tomato, and our secret sauce.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-orange-600">₹14.99</span>
+                        <div class="flex items-center space-x-2">
+                            <label for="burger-qty" class="text-gray-700 font-medium">Qty:</label>
+                            <input type="number" id="burger-qty" value="1" min="1" max="10" class="w-16 p-2 border border-gray-300 rounded-md text-center text-gray-700 focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary text-white font-semibold py-3 rounded-lg hover:shadow-lg transition duration-300" onclick="addToCart('The Ultimate Burger', 14.99, document.getElementById('burger-qty').value)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover:scale-105 transition duration-300 ease-in-out">
+                <img src="https://placehold.co/600x400/B2DFDB/333333?text=Spicy+Chicken+Pizza" alt="Spicy Chicken Pizza" class="w-full h-40 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Fiery Chicken Pizza</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Thin crust, spicy chicken, red onions, bell peppers, and a drizzle of hot sauce.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-orange-600">₹18.50</span>
+                        <div class="flex items-center space-x-2">
+                            <label for="pizza-qty" class="text-gray-700 font-medium">Qty:</label>
+                            <input type="number" id="pizza-qty" value="1" min="1" max="10" class="w-16 p-2 border border-gray-300 rounded-md text-center text-gray-700 focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary text-white font-semibold py-3 rounded-lg hover:shadow-lg transition duration-300" onclick="addToCart('Fiery Chicken Pizza', 18.50, document.getElementById('pizza-qty').value)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover:scale-105 transition duration-300 ease-in-out">
+                <img src="https://placehold.co/600x400/C8E6C9/333333?text=Vegan+Bowl" alt="Vegan Super Bowl" class="w-full h-40 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Fresh Vegan Bowl</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Quinoa, avocado, roasted sweet potato, kale, chickpeas, and a lemon-tahini dressing.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-orange-600">₹12.00</span>
+                        <div class="flex items-center space-x-2">
+                            <label for="vegan-qty" class="text-gray-700 font-medium">Qty:</label>
+                            <input type="number" id="vegan-qty" value="1" min="1" max="10" class="w-16 p-2 border border-gray-300 rounded-md text-center text-gray-700 focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary text-white font-semibold py-3 rounded-lg hover:shadow-lg transition duration-300" onclick="addToCart('Fresh Vegan Bowl', 12.00, document.getElementById('vegan-qty').value)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover:scale-105 transition duration-300 ease-in-out">
+                <img src="https://placehold.co/600x400/FFECB3/333333?text=Pasta+Alfredo" alt="Creamy Pasta Alfredo" class="w-full h-40 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Classic Alfredo Pasta</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Rich and creamy alfredo sauce with fettuccine, parmesan, and fresh parsley.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-orange-600">₹16.25</span>
+                        <div class="flex items-center space-x-2">
+                            <label for="pasta-qty" class="text-gray-700 font-medium">Qty:</label>
+                            <input type="number" id="pasta-qty" value="1" min="1" max="10" class="w-16 p-2 border border-gray-300 rounded-md text-center text-gray-700 focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary text-white font-semibold py-3 rounded-lg hover:shadow-lg transition duration-300" onclick="addToCart('Classic Alfredo Pasta', 16.25, document.getElementById('pasta-qty').value)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover:scale-105 transition duration-300 ease-in-out">
+                <img src="https://placehold.co/600x400/E1F5FE/333333?text=Sushi+Platter" alt="Sushi Platter" class="w-full h-40 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Deluxe Sushi Platter</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Assortment of fresh sashimi, nigiri, and maki rolls with soy sauce and wasabi.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-orange-600">₹25.99</span>
+                        <div class="flex items-center space-x-2">
+                            <label for="sushi-qty" class="text-gray-700 font-medium">Qty:</label>
+                            <input type="number" id="sushi-qty" value="1" min="1" max="10" class="w-16 p-2 border border-gray-300 rounded-md text-center text-gray-700 focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary text-white font-semibold py-3 rounded-lg hover:shadow-lg transition duration-300" onclick="addToCart('Deluxe Sushi Platter', 25.99, document.getElementById('sushi-qty').value)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover:scale-105 transition duration-300 ease-in-out">
+                <img src="https://placehold.co/600x400/F8BBd3/333333?text=Lava+Cake" alt="Chocolate Lava Cake" class="w-full h-40 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Decadent Lava Cake</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Warm chocolate cake with a molten center, served with vanilla ice cream.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-2xl font-bold text-orange-600">₹8.75</span>
+                        <div class="flex items-center space-x-2">
+                            <label for="cake-qty" class="text-gray-700 font-medium">Qty:</label>
+                            <input type="number" id="cake-qty" value="1" min="1" max="10" class="w-16 p-2 border border-gray-300 rounded-md text-center text-gray-700 focus:ring-orange-500 focus:border-orange-500">
+                        </div>
+                    </div>
+                    <button class="w-full btn-primary text-white font-semibold py-3 rounded-lg hover:shadow-lg transition duration-300" onclick="addToCart('Decadent Lava Cake', 8.75, document.getElementById('cake-qty').value)">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="bg-gray-900 text-white py-16 px-4 text-center rounded-t-xl mt-12 shadow-lg">
+        <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Ready to Taste the Difference?</h2>
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+            Join thousands of happy customers enjoying delicious meals delivered fast and fresh.
+        </p>
+        <a href="Index.html" class="btn-primary text-white font-semibold py-4 px-10 rounded-full text-xl shadow-xl hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-orange-300 inline-block text-center">
+            Browse All Restaurants
+        </a>
+    </section>
+
+    <!-- Footer Section (Unified) -->
+    <footer class="footer-global">
+        <div class="container">
+            <div class="footer-global-content">
+                <div class="footer-col">
+                    <h3>Yummy Express</h3>
+                    <p>Delivering your favorite meals hot and fresh right to your doorstep. Experience the best food delivery service in town.</p>
+                    <div class="social-icons-global">
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/yumm.yexpress?igsh=NTc4MTIwNjQ2YQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/message/G3OECKFIDWUVP1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://t.me/+919229964355" target="_blank"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="Home.html"><i class="fas fa-angle-right"></i> Home</a></li>
+                        <li><a href="(02) Favourite menu.html"><i class="fas fa-angle-right"></i> Menu</a></li>
+                        <li><a href="(07) About Us.html"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="(08) Help and Support.html"><i class="fas fa-angle-right"></i> Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Available In</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="color:var(--primary-color);"></i> Jhumri Telaiya</li>
+                        <li><i class="fas fa-map-marker-alt" style="color:var(--primary-color);"></i> Koderma</li>
+                        <li><i class="fas fa-map-marker-alt" style="color:var(--primary-color);"></i> Telaiya Dam</li>
+                        <li><i class="fas fa-map-marker-alt" style="color:var(--primary-color);"></i> Karma & Gumo</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="tel:7079856265"><i class="fas fa-phone-alt"></i> +91 70798 56265</a></li>
+                        <li><a href="mailto:rohankqr@gmail.com"><i class="fas fa-envelope"></i> rohankqr@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Yummy Express. All Rights Reserved. Designed by Rohan and Team.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Simple cart functionality (for demonstration)
+        let cart = [];
+
+        function addToCart(itemName, itemPrice, itemQty) {
+            const quantity = parseInt(itemQty);
+            if (quantity > 0) {
+                const existingItemIndex = cart.findIndex(item => item.name === itemName);
+
+                if (existingItemIndex > -1) {
+                    cart[existingItemIndex].quantity += quantity;
+                    cart[existingItemIndex].totalPrice += itemPrice * quantity;
+                } else {
+                    cart.push({
+                        name: itemName,
+                        price: itemPrice,
+                        quantity: quantity,
+                        totalPrice: itemPrice * quantity
+                    });
+                }
+                alert(`${quantity} x ${itemName} added to cart!`);
+                console.log('Current Cart:', cart);
+            } else {
+                alert('Please enter a quantity greater than 0.');
+            }
+        }
+    </script>
+</body>
+</html>
