@@ -441,9 +441,8 @@
                 <div class="footer-col">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a href="Home.html"><i class="fas fa-angle-right"></i> Home</a></li>
-                        <li><a href="favourites.html
-profile.html"><i class="fas fa-angle-right"></i> Menu</a></li>
+                        <li><a href="home.html"><i class="fas fa-angle-right"></i> Home</a></li>
+                        <li><a href="favourites.html"><i class="fas fa-angle-right"></i> Menu</a></li>
                         <li><a href="about.html"><i class="fas fa-angle-right"></i> About Us</a></li>
                         <li><a href="support.html"><i class="fas fa-angle-right"></i> Support</a></li>
                     </ul>
@@ -531,7 +530,7 @@ profile.html"><i class="fas fa-angle-right"></i> Menu</a></li>
 
         completePurchaseBtn.addEventListener('click', () => {
             alert('Thank you for choosing Cash On Delivery! Your order has been placed.');
-            window.location.href = "Order Confirm.html";
+            window.location.href = "order-confirm.html";
         });
 
         // UPI ID Copy functionality
@@ -572,7 +571,7 @@ profile.html"><i class="fas fa-angle-right"></i> Menu</a></li>
                 qrCodeDetails.classList.remove('active');
                 codDetails.style.display = 'none';
                 reassuranceMsg.classList.remove('show'); // Hide reassurance message if timer expires
-                window.location.href = "Order Confirm.html";
+                window.location.href = "order-confirm.html";
             }
             timeLeft--;
         }
