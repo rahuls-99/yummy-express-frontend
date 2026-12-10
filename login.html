@@ -155,23 +155,31 @@
         </div>
     </footer>
 
+    <script src="api.js"></script>
     <script>
-        document.getElementById('loginForm').addEventListener('submit', function (event) {
+        document.getElementById('loginForm').addEventListener('submit', async function (event) {
             event.preventDefault();
 
-            // Show loading spinner
-            document.querySelector('.loading').style.display = 'inline-block';
-            document.getElementById('loginButton').disabled = true;
+            const identifier = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const spinner = document.querySelector('.loading');
+            const loginButton = document.getElementById('loginButton');
 
-            // Simulate a login process (you can add your AJAX call here)
-            setTimeout(function () {
-                // After the process is done, hide the spinner and enable the button
-                document.querySelector('.loading').style.display = 'none';
-                document.getElementById('loginButton').disabled = false;
+            if (!identifier || !password) return;
 
-                // Show an alert or redirect the user after successful login
+            if (spinner) spinner.style.display = 'inline-block';
+            if (loginButton) loginButton.disabled = true;
+
+            try {
+                await window.YummyAPI.AuthAPI.login(identifier, password);
                 alert("Login successful!");
-            }, 2000); // Simulate a delay (e.g., server request)
+                window.location.href = "Home.html";
+            } catch (err) {
+                alert(err.message || "Invalid credentials or server error.");
+            } finally {
+                if (spinner) spinner.style.display = 'none';
+                if (loginButton) loginButton.disabled = false;
+            }
         });
     </script>
 

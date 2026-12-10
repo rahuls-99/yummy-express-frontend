@@ -873,6 +873,7 @@
 
     <div id="toastNotification" class="toast-notification"></div>
 
+    <script src="api.js"></script>
     <script>
         // Mock Data
         const cartItemsData = [
@@ -1269,39 +1270,46 @@
                 updateCartSummary();
             }
 
-            function handleProceedToBuy() {
-                if (cart.length === 0) {
+            async function handleProceedToBuy() {
+                if (!cart || cart.length === 0) {
                     showToast("Your cart is empty! Add items to proceed.", "error");
                     return;
                 }
-                
+
+                if (!window.YummyAPI || !window.YummyAPI.getToken()) {
+                    showToast("Please login first to place an order.", "error");
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                const deliveryAddress = prompt("Enter your delivery address:");
+                if (!deliveryAddress || !deliveryAddress.trim()) {
+                    showToast("Delivery address is required.", "error");
+                    return;
+                }
+
+                const iconEl = proceedToBuyBtn.querySelector('.animated-icon');
+                const originalIconClass = iconEl ? iconEl.className : '';
+
                 proceedToBuyBtn.disabled = true;
                 proceedToBuyBtn.classList.add('loading');
-                // Temporarily change icon for loading
-                const originalIconClass = proceedToBuyBtn.querySelector('.animated-icon').className;
-                proceedToBuyBtn.querySelector('.animated-icon').className = 'fas fa-spinner fa-spin animated-icon';
+                if (iconEl) iconEl.className = 'fas fa-spinner fa-spin animated-icon';
 
-                // Simulate processing time
-                setTimeout(() => {
-                    showToast('Proceeding to checkout...', 'success');
-                    console.log('Proceeding to checkout with cart:', cart, 'and final total:', finalTotalPriceSpan.textContent);
-
-                    // Revert icon and disable loading
-                    proceedToBuyBtn.querySelector('.animated-icon').className = originalIconClass;
-                    proceedToBuyBtn.classList.remove('loading');
-                    proceedToBuyBtn.disabled = false;
-
-                    // Simulate transition to checkout page or popup
-                    // For a real app, this would be a redirect or modal open.
-                    // For this integrated demo, we'll just show an alert.
-                    alert("Simulating Checkout! Thank you for your order with YUMMY EXPRESS.");
-                    // window.location.href = 'checkout.html'; // Example redirect
-                    // Reset cart after successful checkout (optional, based on flow)
+                try {
+                    await window.YummyAPI.OrderAPI.placeOrder(deliveryAddress.trim());
+                    showToast('Order placed successfully!', 'success');
                     cart = [];
                     appliedCoupon = null;
-                    saveCartState();
-                    renderCartItems(); // Re-render to show empty cart
-                }, 2000); // 2 seconds delay
+                    if (typeof saveCartState === "function") saveCartState();
+                    if (typeof renderCartItems === "function") renderCartItems();
+                    window.location.href = "Order Confirm.html";
+                } catch (err) {
+                    showToast(err.message || "Failed to place order.", "error");
+                } finally {
+                    if (iconEl && originalIconClass) iconEl.className = originalIconClass;
+                    proceedToBuyBtn.classList.remove('loading');
+                    proceedToBuyBtn.disabled = false;
+                }
             }
 
             function handleAddAddonToCart(event) {
